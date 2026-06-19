@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공유 협업 화이트보드</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="toolbar">
+    <div class="tool-group">
+      <button class="tool-btn active" data-tool="pen" title="펜 (자유드로잉)">✏️</button>
+      <button class="tool-btn" data-tool="rect" title="사각형">▭</button>
+      <button class="tool-btn" data-tool="circle" title="원">○</button>
+      <button class="tool-btn" data-tool="line" title="직선">╱</button>
+      <button class="tool-btn" data-tool="text" title="텍스트">T</button>
+      <button class="tool-btn" data-tool="sticky" title="스티키 노트">📝</button>
+    </div>
+    <div class="tool-group">
+      <label class="sr-only" for="colorPicker">색상</label>
+      <input type="color" id="colorPicker" value="#000000" title="색상 선택">
+      <label class="sr-only" for="lineWidth">굵기</label>
+      <input type="range" id="lineWidth" min="1" max="20" value="3" title="선 굵기">
+      <span id="lineWidthVal">3</span>px
+    </div>
+    <div class="tool-group">
+      <button id="undoBtn" title="실행취소 (Ctrl+Z)" disabled>↩ 취소</button>
+      <button id="redoBtn" title="다시실행 (Ctrl+Y)" disabled>↪ 다시</button>
+    </div>
+    <div class="tool-group">
+      <button id="clearBtn" title="전체 삭제">🗑️ 전체삭제</button>
+      <button id="themeBtn" title="테마 전환">🌙</button>
+    </div>
+  </header>
+
+  <main id="board">
+    <canvas id="canvas"></canvas>
+    <div id="sticky-layer"></div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

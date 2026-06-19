@@ -1,0 +1,233 @@
+/* ── CSS 변수 ──────────────────────────────────────────────────────────────── */
+:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-primary: #3b82f6;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-btn-hover: #f1f5f9;
+  --color-btn-active: #dbeafe;
+  --toolbar-height: 56px;
+  --sticky-default-bg: #fef08a;
+  --sticky-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --radius: 6px;
+  --gap: 8px;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-border: #334155;
+  --color-primary: #60a5fa;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-btn-hover: #334155;
+  --color-btn-active: #1e3a5f;
+  --sticky-default-bg: #fde047;
+  --sticky-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ── 리셋 ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ── 툴바 ──────────────────────────────────────────────────────────────────── */
+#toolbar {
+  height: var(--toolbar-height);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0 12px;
+  flex-shrink: 0;
+  z-index: 10;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tool-group + .tool-group {
+  border-left: 1px solid var(--color-border);
+  padding-left: var(--gap);
+  margin-left: 4px;
+}
+
+/* ── 버튼 ──────────────────────────────────────────────────────────────────── */
+.tool-btn,
+#undoBtn,
+#redoBtn,
+#clearBtn,
+#themeBtn {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.tool-btn {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.tool-btn:hover,
+#undoBtn:hover,
+#redoBtn:hover,
+#clearBtn:hover,
+#themeBtn:hover {
+  background: var(--color-btn-hover);
+}
+
+.tool-btn.active {
+  background: var(--color-btn-active);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── 색상/굵기 입력 ─────────────────────────────────────────────────────────── */
+#colorPicker {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 2px;
+  cursor: pointer;
+  background: var(--color-surface);
+}
+
+#lineWidth {
+  width: 80px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+#lineWidthVal {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  min-width: 16px;
+}
+
+/* ── 보드 영역 ─────────────────────────────────────────────────────────────── */
+#board {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+#canvas {
+  display: block;
+  cursor: crosshair;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#sticky-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── 스티키 노트 ─────────────────────────────────────────────────────────────── */
+.sticky {
+  position: absolute;
+  min-width: 140px;
+  min-height: 80px;
+  width: 160px;
+  background: var(--sticky-default-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--sticky-shadow);
+  padding: 10px 12px;
+  cursor: move;
+  pointer-events: all;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  outline: none;
+  user-select: none;
+  resize: both;
+  overflow: auto;
+}
+
+.sticky:focus,
+.sticky.editing {
+  box-shadow: 0 0 0 2px var(--color-primary), var(--sticky-shadow);
+  user-select: text;
+  cursor: text;
+}
+
+.sticky::after {
+  content: '✎';
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 10px;
+  opacity: 0.4;
+}
+
+/* ── 토스트 알림 ─────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #f1f5f9;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.toast.hidden {
+  opacity: 0;
+}
